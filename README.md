@@ -14,9 +14,7 @@ Our goal is to develop a classifier that identifies anomalous logs using only ne
 ## Repository Contents
 
 - **`big_data.zip`** - All the labeled data, ready to fed into supervised learning model.
-- 
 - **`reachu_anomaly_batch.py`** - Alogrithm 2 to label dataset anomaly or not.
-- 
 - **`data_cleaning_updated.ipynb`** – The data-preparation and labeling notebook. It documents the meaning of each feature, checks for and reports missing values, and computes geometric features from each cell's coverage sector. These features include:
   - Distance between consecutive points
   - Time difference between consecutive points
