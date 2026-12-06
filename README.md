@@ -30,7 +30,7 @@ Our goal is to develop a classifier that identifies anomalous logs using only ne
 
   The resulting flags are expanded back into row-level `is_anomaly` labels. Remaining missing categorical values are filled.
 
-- **`model.ipynb`** – The complete modeling notebook. It includes a baseline model, Random Forest, CatBoost, and XGBoost pipelines. Hyperparameter tuning is performed using `RandomizedSearchCV` combined with `StratifiedKFold`, followed by model evaluation and comparison.
+- **`model.ipynb`** – The complete modeling notebook. It includes Random Forest, CatBoost, LightGBM and XGBoost pipelines. The data is taken from the csv file and extra features are made if `add = True`. It uses TfidfVectorizer to create a numeric matrix based on weights from how often a term appears in the dataset. This was used to replace text values, so the models could still learn based on those features. The final model is a blend of all the other models. After the models have predicted the anomalies it creates a graph, which shows every models recall, precision and balanced accuracy.
 
 ## How to Reproduce
 
