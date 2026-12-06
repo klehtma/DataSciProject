@@ -13,9 +13,11 @@ Our goal is to develop a classifier that identifies anomalous logs using only ne
 
 ## Repository Contents
 
-- **`example1.csv`** – Raw, per-device signalling data export, with one row per message. This is the initial input for the pipeline.
-
-- **`data_cleaning_refactored.ipynb`** – The data-preparation and labeling notebook. It documents the meaning of each feature, checks for and reports missing values, and computes geometric features from each cell's coverage sector. These features include:
+- **`big_data.zip`** - All the labeled data, ready to fed into supervised learning model.
+- 
+- **`reachu_anomaly_batch.py`** - Alogrithm 2 to label dataset anomaly or not.
+- 
+- **`data_cleaning_updated.ipynb`** – The data-preparation and labeling notebook. It documents the meaning of each feature, checks for and reports missing values, and computes geometric features from each cell's coverage sector. These features include:
   - Distance between consecutive points
   - Time difference between consecutive points
   - Margin of error
@@ -28,13 +30,13 @@ Our goal is to develop a classifier that identifies anomalous logs using only ne
 
   The `spot_anomalies` algorithm evaluates all pairs of groups, not only adjacent ones, to identify the best-supported, physically plausible movement chain for each device. Groups that are not part of this chain are flagged as anomalous.
 
-  The resulting flags are expanded back into row-level `is_anomaly` labels. Remaining missing categorical values are filled, and the labeled per-device CSV files are merged into a single file named **`final_result.csv`**, which serves as the input for the modeling notebook.
+  The resulting flags are expanded back into row-level `is_anomaly` labels. Remaining missing categorical values are filled.
 
 - **`model.ipynb`** – The complete modeling notebook. It includes a baseline model, Random Forest, CatBoost, and XGBoost pipelines. Hyperparameter tuning is performed using `RandomizedSearchCV` combined with `StratifiedKFold`, followed by model evaluation and comparison.
 
 ## How to Reproduce
 
-1. Install the dependencies required by the notebooks.
-2. Place the folder containing the per-device CSV files (one CSV file per device) in the same directory as the notebooks.
-3. Run **`data_cleaning_refactored.ipynb`** from top to bottom to generate the labeled dataset, `final_result.csv`.
-4. Run **`model.ipynb`** from top to bottom to reproduce the baseline model and all three tuned classifiers using `final_result.csv`.
+1. Install dataset (big_data.zip)
+2. Run model.ipynb
+
+**`data_cleaning_updated.ipynb`** and **`reachu_anomaly_batch.py`** files were used to run alogrithm1 and algorithm2 to label the data, so that we can train supervised learning models using only network attributes.
