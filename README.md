@@ -14,7 +14,7 @@ Our goal is to develop a classifier that identifies anomalous logs using only ne
 ## Repository Contents
 
 - **`big_data.zip`** - All the labeled data, ready to fed into supervised learning model.
-  - **`reachu_anomaly_batch.py`** - A second rule-based anomaly detection and labeling algorithm. It sorts records chronologically within each session and groups consecutive records with identical cell coverage geometries into `geometry_run_id` groups.
+- **`reachu_anomaly_batch.py`** - A second rule-based anomaly detection and labeling algorithm. It sorts records chronologically within each session and groups consecutive records with identical cell coverage geometries into `geometry_run_id` groups.
   
   The algorithm identifies two types of coverage regions (CIRCLE and ARC) and reconstructs their geometrical boundaries using coordinates, radii, and sector angles. The following information is calculated or evaluated:
     - Minimum distance between coverage regions
