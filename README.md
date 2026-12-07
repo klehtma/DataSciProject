@@ -14,20 +14,20 @@ Our goal is to develop a classifier that identifies anomalous logs using only ne
 ## Repository Contents
 
 - **`big_data.zip`** - All the labeled data, ready to fed into supervised learning model.
-- **`reachu_anomaly_batch.py`** - A second rule-based anomaly detection and labeling algorithm. It sorts records chronologically within each session and groups consecutive records with identical cell coverage geometries into `geometry_run_id` groups.
-
-The algorithm identifies two types of coverage regions (CIRCLE and ARC) and reconstructs their geometrical boundaries using coordinates, radii, and sector angles. The following information is calculated or evaluated:
-  - Minimum distance between coverage regions
-  - Overlap area between coverage regions
-  - Time difference between observations
-  - Maximum physically plausible movement distance
-  - Consistency of surrounding observations
-
-The `detect_anomalies()` function evaluates eight predefined trajectory patterns (P1–P8) including unrealistic jumps, isolated suspicious records and temporary deviations involving multiple network cells. Repeated switching between cells is used as additional contextual information.
-
-An additional review mechanism examines surrounding records to assess whether the detected inconsistencies originate from suspicious observations or unreliable reference points.
-
-The script automatically processes all CSV files in a specified folder and adds a row-level Boolean `is_anomaly_2` column while preserving the original data. The resulting anomaly candidate labels are used for subsequent supervised learning.
+  - **`reachu_anomaly_batch.py`** - A second rule-based anomaly detection and labeling algorithm. It sorts records chronologically within each session and groups consecutive records with identical cell coverage geometries into `geometry_run_id` groups.
+  
+  The algorithm identifies two types of coverage regions (CIRCLE and ARC) and reconstructs their geometrical boundaries using coordinates, radii, and sector angles. The following information is calculated or evaluated:
+    - Minimum distance between coverage regions
+    - Overlap area between coverage regions
+    - Time difference between observations
+    - Maximum physically plausible movement distance
+    - Consistency of surrounding observations
+  
+  The `detect_anomalies()` function evaluates eight predefined trajectory patterns (P1–P8) including unrealistic jumps, isolated suspicious records and temporary deviations involving multiple network cells. Repeated switching between cells is used as additional contextual information.
+  
+  An additional review mechanism examines surrounding records to assess whether the detected inconsistencies originate from suspicious observations or unreliable reference points.
+  
+  The script automatically processes all CSV files in a specified folder and adds a row-level Boolean `is_anomaly_2` column while preserving the original data. The resulting anomaly candidate labels are used for subsequent supervised learning.
 
 - **`data_cleaning_updated.ipynb`** – The data-preparation and labeling notebook. It documents the meaning of each feature, checks for and reports missing values, and computes geometric features from each cell's coverage sector. These features include:
   - Distance between consecutive points
